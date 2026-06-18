@@ -216,6 +216,7 @@ export function createBrowserPreviewApi(): KrtApi {
       model: "",
       keyProvider: "keychain",
       keyCommand: "",
+      customHeaders: [],
       thinkingEnabled: true,
       maxOutputTokens: 16_000,
       thinkingBudgetTokens: 8_000

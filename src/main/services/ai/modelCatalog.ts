@@ -83,11 +83,21 @@ async function listAnthropic({ settings, apiKey, signal }: DiscoverModelsArgs): 
 const OPENAI_NON_CHAT = /embedding|whisper|tts|audio|realtime|image|dall[-_.]?e|moderation|transcrib|sora/;
 
 async function listOpenAi({ settings, apiKey, signal }: DiscoverModelsArgs): Promise<DiscoveredModel[]> {
-  const key = requireKey("openai", apiKey);
+  const customHeaders = Object.fromEntries(
+    (settings.ai.customHeaders ?? []).filter((h) => h.key.trim()).map(({ key, value }) => [key, value])
+  );
+  const isGatewayMode = Boolean(settings.ai.baseUrl);
+  if (!isGatewayMode && !apiKey) {
+    requireKey("openai", apiKey);
+  }
+  const headers: Record<string, string> = {
+    ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}),
+    ...customHeaders,
+  };
   const payload = (await fetchModelsJson(
     "openai",
     appendEndpoint(settings.ai.baseUrl ?? "https://api.openai.com/v1", "/models"),
-    { method: "GET", headers: { authorization: `Bearer ${key}` } },
+    { method: "GET", headers },
     signal
   )) as { data?: Array<{ id?: string }> };
   const ids = (payload.data ?? [])

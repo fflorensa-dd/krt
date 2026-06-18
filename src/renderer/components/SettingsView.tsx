@@ -908,7 +908,6 @@ function AiSection({
         ) : null}
         {settings.ai.keyProvider === "command" ? (
           <SettingsRow
-            last
             label="Command"
             hint="Output of this command is used as the API key."
           >
@@ -924,6 +923,67 @@ function AiSection({
             />
           </SettingsRow>
         ) : null}
+        <SettingsRow
+          last
+          label="Custom headers"
+          hint="Extra HTTP headers sent with every request — useful for gateway auth or routing."
+        >
+          <div className="settings-custom-headers">
+            {(settings.ai.customHeaders ?? []).map((header, i) => (
+              <div key={i} className="settings-custom-header-row">
+                <input
+                  className="settings-input settings-custom-header-key"
+                  value={header.key}
+                  placeholder="Header-Name"
+                  onChange={(event) => {
+                    const next = [...(settings.ai.customHeaders ?? [])];
+                    next[i] = { ...next[i], key: event.target.value };
+                    updateSettings({ ai: { ...settings.ai, customHeaders: next } });
+                  }}
+                />
+                <input
+                  className="settings-input settings-custom-header-value"
+                  value={header.value}
+                  placeholder="value"
+                  onChange={(event) => {
+                    const next = [...(settings.ai.customHeaders ?? [])];
+                    next[i] = { ...next[i], value: event.target.value };
+                    updateSettings({ ai: { ...settings.ai, customHeaders: next } });
+                  }}
+                />
+                <button
+                  type="button"
+                  className="settings-icon-button"
+                  aria-label="Remove header"
+                  onClick={() =>
+                    updateSettings({
+                      ai: {
+                        ...settings.ai,
+                        customHeaders: (settings.ai.customHeaders ?? []).filter((_, j) => j !== i),
+                      },
+                    })
+                  }
+                >
+                  <X size={13} aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              className="settings-add-btn"
+              onClick={() =>
+                updateSettings({
+                  ai: {
+                    ...settings.ai,
+                    customHeaders: [...(settings.ai.customHeaders ?? []), { key: "", value: "" }],
+                  },
+                })
+              }
+            >
+              + Add header
+            </button>
+          </div>
+        </SettingsRow>
       </SettingsGroup>
     </>
   );

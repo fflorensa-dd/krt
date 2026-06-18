@@ -89,6 +89,7 @@ const settingsUpdateInput = z.object({
       baseUrl: z.string().url().optional(),
       keyProvider: aiKeyProviderSchema,
       keyCommand: z.string(),
+      customHeaders: z.array(z.object({ key: z.string(), value: z.string() })),
       thinkingEnabled: z.boolean(),
       maxOutputTokens: z.number().int().min(1_024).max(64_000),
       thinkingBudgetTokens: z.number().int().min(1_024).max(60_000)

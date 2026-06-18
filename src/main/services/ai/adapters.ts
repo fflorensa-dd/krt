@@ -154,14 +154,22 @@ const openAiAdapter: ProviderAdapter = {
   provider: "openai",
   supportsTools: true,
   buildRequest({ settings, system, messages, tools, apiKey }: BuildRequestArgs) {
-    if (!apiKey) {
+    const customHeaders = Object.fromEntries(
+      (settings.ai.customHeaders ?? []).filter((h) => h.key.trim()).map(({ key, value }) => [key, value])
+    );
+    const isGatewayMode = Boolean(settings.ai.baseUrl);
+    if (!isGatewayMode && !apiKey) {
       return null;
     }
     return {
       url: appendEndpoint(settings.ai.baseUrl ?? "https://api.openai.com/v1", "/chat/completions"),
       init: {
         method: "POST",
-        headers: { ...JSON_HEADERS, authorization: `Bearer ${apiKey}` },
+        headers: {
+          ...JSON_HEADERS,
+          ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}),
+          ...customHeaders,
+        },
         body: JSON.stringify({
           model: settings.ai.model || "gpt-5-mini",
           messages: openAiNativeMessages(system, messages),

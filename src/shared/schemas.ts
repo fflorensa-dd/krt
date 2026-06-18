@@ -551,6 +551,7 @@ export const appSettingsSchema = z.object({
     baseUrl: z.string().url().optional(),
     keyProvider: aiKeyProviderSchema.default("keychain"),
     keyCommand: z.string().default(""),
+    customHeaders: z.array(z.object({ key: z.string(), value: z.string() })).default([]),
     thinkingEnabled: z.boolean().default(true),
     maxOutputTokens: z.number().int().min(1_024).max(64_000).default(16_000),
     thinkingBudgetTokens: z.number().int().min(1_024).max(60_000).default(8_000)

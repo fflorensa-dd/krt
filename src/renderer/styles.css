@@ -7247,6 +7247,41 @@ button.rev-tab {
   }
 }
 
+.settings-custom-headers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.settings-custom-header-row {
+  display: flex;
+  gap: 6px;
+}
+
+.settings-custom-header-key {
+  flex: 0 0 160px;
+}
+
+.settings-custom-header-value {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-add-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+  text-align: left;
+}
+
+.settings-add-btn:hover {
+  opacity: 0.8;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
